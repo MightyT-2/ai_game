@@ -215,8 +215,8 @@ footer span {
   color: #7a8980;
 }
 .qr {
-  width: 150px;
-  height: 150px;
+  width: 220px;
+  height: 220px;
   border-radius: 8px;
   background: #f3f5ef;
   object-fit: contain;
@@ -327,10 +327,6 @@ footer span {
   font: 700 14px "DM Sans";
   color: var(--ink);
   cursor: pointer;
-}
-.choice:hover {
-  border-color: #94b558;
-  background: #f7faef;
 }
 .choice.selected {
   background: var(--green);
@@ -545,8 +541,8 @@ footer span {
     font-size: 36px;
   }
   .qr {
-    width: 105px;
-    height: 105px;
+    width: 150px;
+    height: 150px;
   }
   .admin-game .photo-wrap {
     height: 300px;
@@ -866,7 +862,6 @@ footer,
   border-color: #315b91;
   background: #101b2b;
 }
-.choice:first-child:hover,
 .choice:first-child.selected {
   background: #17365a;
   border-color: var(--blue);
@@ -876,7 +871,6 @@ footer,
   border-color: #713047;
   background: #24111a;
 }
-.choice:last-child:hover,
 .choice:last-child.selected {
   background: #4b192d;
   border-color: var(--red);
@@ -1000,11 +994,6 @@ body.answer-incorrect {
   font: 700 clamp(19px, 3vw, 25px) "Space Grotesk";
   letter-spacing: 0.2px;
   box-shadow: 0 10px 30px #0005;
-  transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
-}
-.user-choices .choice:not(:disabled):hover {
-  transform: translateY(-2px);
-  box-shadow: 0 14px 34px #0008;
 }
 .user-choices .choice:focus-visible {
   outline: 3px solid var(--purple);
@@ -1014,4 +1003,28 @@ body.answer-incorrect {
   padding: 0;
   background: transparent;
   color: #b2a9c4;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .choice:hover {
+    border-color: #94b558;
+    background: #f7faef;
+  }
+  .choice:first-child:hover {
+    background: #17365a;
+    border-color: var(--blue);
+    color: #dbeafe;
+  }
+  .choice:last-child:hover {
+    background: #4b192d;
+    border-color: var(--red);
+    color: #ffe4e9;
+  }
+  .user-choices .choice {
+    transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+  }
+  .user-choices .choice:not(:disabled):hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 34px #0008;
+  }
 }

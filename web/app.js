@@ -207,7 +207,7 @@ function adminGame(s, code) {
   adminTimer = setTimeout(() => renderAdmin(code), 1000);
 }
 // Player flow: poll state, submit one answer per round, and render the reveal/result.
-let playTimer;
+let playTimer, playRenderKey;
 async function playPage() {
   const id = sessionStorage.getItem("player"),
     code = sessionStorage.getItem("code");
@@ -217,6 +217,7 @@ async function playPage() {
   }
   let s = await api("state", { id, code });
   if (s.error) {
+    playRenderKey = null;
     app.innerHTML = `<div class="panel">${esc(s.error)} <a href="/">Back to join</a></div>`;
     return;
   }
@@ -229,6 +230,13 @@ async function playPage() {
     "answer-incorrect",
     s.phase === "answer" && !!s.myAnswer && !gotIt,
   );
+  const renderKey = JSON.stringify({ ...s, seconds: undefined });
+  if (renderKey === playRenderKey) {
+    updatePlayTimer(s);
+    schedulePlay(id, code);
+    return;
+  }
+  playRenderKey = renderKey;
   if (s.phase === "lobby") {
     app.innerHTML = `<div class="eyebrow">Room ${esc(code)}</div><div class="panel lobby-wait"><div class="spinner"></div><h2>You’re in, ${esc(sessionStorage.getItem("name") || "player")}.</h2><p>Keep this page open. The host will start the game shortly.</p><div class="pill">${s.players.length} players in the room</div></div>`;
     schedulePlay(id, code);
@@ -252,6 +260,17 @@ async function playPage() {
 function schedulePlay(id, code) {
   clearTimeout(playTimer);
   playTimer = setTimeout(() => playPage(), 800);
+}
+function updatePlayTimer(s) {
+  const timer = document.querySelector(".game-head .timer");
+  if (!timer) return;
+  const reveal = s.phase === "answer";
+  timer.classList.toggle("low", s.seconds < 6);
+  timer.textContent = reveal
+    ? s.timedAnswers
+      ? `${s.seconds}s`
+      : ""
+    : `00:${String(s.seconds).padStart(2, "0")}`;
 }
 function scheduleAdmin(code, delay = 1800) {
   clearTimeout(adminTimer);
