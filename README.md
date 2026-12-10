@@ -1,6 +1,6 @@
 # Computer Scientist or Serial Killer?
 
-A Java 17 web game for the IEEE Computer Science Club. The host creates a room at `/admin`; players join at `/` using the room code or QR code.
+A Java 25 web game for the IEEE Computer Science Club. The host creates a room at `/admin`; players join at `/` using the room code or QR code.
 
 ## Run locally
 
@@ -10,7 +10,7 @@ From the project root, set an admin password and start the server:
 ADMIN_PASSWORD='choose-a-password' mvn compile exec:java
 ```
 
-Open [http://localhost:8080/admin](http://localhost:8080/admin). Set `PORT` to change the listening port. Admin sessions expire after 12 hours. Java 17 and Maven are required.
+Open [http://localhost:8080/admin](http://localhost:8080/admin). Set `PORT` to change the listening port. Admin sessions expire after 12 hours. Java 25 and Maven are required.
 
 Game rooms and scores are kept in memory, so they reset when the server stops. The admin lobby's **QR join address** controls the address encoded in the locally generated QR code. Players' devices must be able to reach that address.
 
@@ -22,7 +22,7 @@ From a checkout of the project on an Ubuntu server, run:
 sudo ./deploy-ubuntu.sh
 ```
 
-The script installs OpenJDK 17 and Maven, builds the app, creates a restricted `cs-killer` service account, saves the admin password in `/etc/computer-scientist-or-serial-killer.env`, and installs/enables a systemd service. It prompts for the admin password if `ADMIN_PASSWORD` is not already set. To choose a port, set `PORT` before running the script:
+The script installs OpenJDK 25 and Maven, builds the app, creates a restricted `cs-killer` service account, saves the admin password in `/etc/computer-scientist-or-serial-killer.env`, and installs/enables a systemd service. It prompts for the admin password if `ADMIN_PASSWORD` is not already set. To choose a port, set `PORT` before running the script:
 
 ```sh
 sudo env PORT=8080 ./deploy-ubuntu.sh

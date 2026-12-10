@@ -32,7 +32,7 @@ if [[ "${EUID}" -ne 0 ]] && ! command -v sudo >/dev/null 2>&1; then
 fi
 
 run_root apt-get update
-run_root apt-get install -y openjdk-17-jdk-headless maven
+run_root apt-get install -y openjdk-25-jdk-headless maven
 
 if ! id "$SERVICE_USER" >/dev/null 2>&1; then
   run_root useradd --system --home-dir "$SERVICE_HOME" --create-home --shell /usr/sbin/nologin "$SERVICE_USER"

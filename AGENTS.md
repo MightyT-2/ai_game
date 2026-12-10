@@ -4,7 +4,7 @@ You are the president of the computer science club. The club has a meeting comin
 
 # Language
 
-- Java 17
+- Java 25
 
 # Specifications
 
